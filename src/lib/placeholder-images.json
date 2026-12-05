@@ -1,0 +1,64 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-family",
+      "description": "A happy family interacting",
+      "imageUrl": "https://images.unsplash.com/photo-1588979355313-6711a095465f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYW1pbHklMjBoYXBweXxlbnwwfHx8fDE3NjMxMDEzMTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "family happy"
+    },
+    {
+      "id": "puzzle-sun",
+      "description": "A friendly, smiling cartoon sun",
+      "imageUrl": "https://images.unsplash.com/photo-1620966278774-8828b6345865?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwc3VufGVufDB8fHx8MTc2MzA5OTU1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon sun"
+    },
+    {
+      "id": "puzzle-robot",
+      "description": "A friendly, smiling cartoon robot",
+      "imageUrl": "https://images.unsplash.com/photo-1589254065878-42c9da997008?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwcm9ib3R8ZW58MHx8fHwxNzYzNTM5NzM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon robot"
+    },
+    {
+      "id": "puzzle-monster",
+      "description": "A friendly, smiling cartoon monster",
+      "imageUrl": "https://images.unsplash.com/photo-1635205214583-e09255648957?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwbW9uc3RlcnxlbnwwfHx8fDE3NjM1Mzk3ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon monster"
+    },
+    {
+      "id": "memory-cat",
+      "description": "A cute cartoon cat",
+      "imageUrl": "https://images.unsplash.com/photo-1639945834246-a73b53c739f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwY2F0fGVufDB8fHx8MTc2MzU4Nzg4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon cat"
+    },
+    {
+      "id": "memory-dog",
+      "description": "A cute cartoon dog",
+      "imageUrl": "https://images.unsplash.com/photo-1617592429693-3b1029281c7a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwZG9nfGVufDB8fHx8MTc2MzU4NzkxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon dog"
+    },
+    {
+      "id": "memory-bird",
+      "description": "A cute cartoon bird",
+      "imageUrl": "https://images.unsplash.com/photo-1635205214693-c40f07440337?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwYmlyZHxlbnwwfHx8fDE3NjM1ODc5NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon bird"
+    },
+    {
+      "id": "memory-fox",
+      "description": "A cute cartoon fox",
+      "imageUrl": "https://images.unsplash.com/photo-1633423799039-445831011867?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwZm94fGVufDB8fHx8MTc2MzU4Nzk4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon fox"
+    },
+    {
+      "id": "memory-bear",
+      "description": "A cute cartoon bear",
+      "imageUrl": "https://images.unsplash.com/photo-1633361183350-233b8a10cc39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwYmVhcnxlbnwwfHx8fDE3NjM1ODgwMjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon bear"
+    },
+    {
+      "id": "memory-lion",
+      "description": "A cute cartoon lion",
+      "imageUrl": "https://images.unsplash.com/photo-1636209874510-73487f4a7473?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJ0b29uJTIwbGlvbnxlbnwwfHx8fDE3NjM1ODgwNDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cartoon lion"
+    }
+  ]
+}
