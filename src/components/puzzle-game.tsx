@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -113,16 +113,15 @@ export default function PuzzleGame() {
 
   return (
     <div className="flex flex-col md:flex-row items-center justify-center gap-8">
-      <Card className="w-full max-w-sm mx-auto">
+      <Card className="w-full max-w-md mx-auto">
         <CardHeader>
           <CardTitle>Image Puzzle</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col items-center space-y-4">
           <div 
-            className="relative grid gap-1 bg-muted p-1 rounded-lg"
+            className="relative grid gap-1 bg-muted p-1 rounded-lg w-fit"
             style={{ 
-              gridTemplateColumns: `repeat(${GRID_SIZE}, 1fr)`,
-              width: GRID_SIZE * tileSize + (GRID_SIZE -1)
+              gridTemplateColumns: `repeat(${GRID_SIZE}, ${tileSize}px)`,
             }}
           >
             {tiles.map((tileIndex, displayIndex) => {
@@ -147,8 +146,10 @@ export default function PuzzleGame() {
                     alt={`Puzzle piece ${tileIndex}`}
                     width={GRID_SIZE * tileSize}
                     height={GRID_SIZE * tileSize}
-                    className="absolute max-w-none"
+                    className="absolute max-w-none object-cover"
                     style={{
+                      width: GRID_SIZE * tileSize,
+                      height: GRID_SIZE * tileSize,
                       top: -row * tileSize,
                       left: -col * tileSize,
                     }}
