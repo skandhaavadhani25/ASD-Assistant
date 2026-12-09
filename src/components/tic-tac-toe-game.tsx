@@ -121,10 +121,10 @@ export default function TicTacToeGame() {
     let status;
     if (winner) {
       status = (
-        <div className="flex items-center gap-2">
+        <span className="inline-flex items-center gap-2">
             <Trophy className={cn("h-6 w-6", winner === 'X' ? 'text-yellow-400' : 'text-red-400')} />
             {winner === 'X' ? 'You are the winner!' : 'Computer wins!'}
-        </div>
+        </span>
       );
     } else if (isBoardFull) {
       status = "It's a draw!";
