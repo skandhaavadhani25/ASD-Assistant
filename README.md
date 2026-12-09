@@ -21,8 +21,8 @@
 - **AI Emotion & Age Analysis (`/`)**: Upload a photo (`PNG`, `JPG`, `WEBP`) to estimate age, predict emotion (`happy`, `sad`, `angry`, or `fear`), display a confidence score, and surface recommended activities. Includes a child-age guardrail (`age <= 14`).
 - **Drawing Space (`/drawing`)**: High-DPI HTML5 `<canvas>` with freehand brush, flood-fill paint bucket, eraser, 7-color palette, adjustable stroke width (`1–50`), clear action, and PNG download.
 - **Guided Breathing (`/breathing`)**: Animated 16-second breathing pacer (`4s Inhale` → `4s Hold` → `6s Exhale` → `2s Wait`) with Start/Pause and Reset controls.
-- **Image Puzzle (`/puzzle`)**: Solvable 3×3 tile-swap image puzzle with a side-by-side hint image (`puzzle-sun`, `puzzle-robot`, `puzzle-monster`).
-- **Missing Letter Game (`/missing-letter`)**: Interactive word-completion activity (`SUN`, `CAT`, `DOG`, `RUN`, `JOY`, `HUG`, `SKY`) with auto-advancing single-character inputs.
+- **Image Puzzle (`/puzzle`)**: Solvable 3×3 tile-swap image puzzle using local square cartoon artwork (`puzzle-sun.jpg`, `puzzle-robot.jpg`, `puzzle-monster.jpg`) with a side-by-side hint image.
+- **Missing Letter Game (`/missing-letter`)**: Hint-guided word-completion activity (`SUN`, `CAT`, `DOG`, `RUN`, `JOY`, `HUG`, `SKY`, `CAR`, `HAT`, `CUP`) with a single blank, `Check Answer`, `Reveal Answer`, and `Next` controls.
 - **Tic-Tac-Toe (`/tic-tac-toe`)**: 3×3 board against a rule-based computer opponent (win, block, center, corner, fallback).
 - **Memory Game (`/memory-game`)**: 12-card (6 animal word pairs) 3D flip grid with move tracking and match validation.
 - **Matching Shapes (`/matching-shapes`)**: Visual shape recognition activity pairing 6 Lucide shapes (`Circle`, `Square`, `Triangle`, `Star`, `Heart`, `Hexagon`) with 4 shuffled label choices.
@@ -42,10 +42,12 @@ flowchart TB
     HomeUI["Home & EmotionAnalyzer (src/app/page.tsx, emotion-analyzer.tsx)"]
     Activities["7 Interactive Activity Pages (/drawing, /breathing, /puzzle, /missing-letter, /tic-tac-toe, /memory-game, /matching-shapes)"]
     StaticData["Placeholder Image Catalog (src/lib/placeholder-images.json)"]
+    LocalAssets["Local Puzzle Assets (public/images/puzzle-*.jpg)"]
     Browser --> Header
     Browser --> HomeUI
     Browser --> Activities
     Activities --> StaticData
+    StaticData --> LocalAssets
   end
 
   subgraph Server["Server & AI Layer (Next.js Server Actions + Genkit)"]
@@ -53,6 +55,7 @@ flowchart TB
     Guardrail["Age Guardrail (rejects age over 14)"]
     Flow["analyzeImageAndPredictEmotionFlow (ai.defineFlow + Zod schemas)"]
     Prompt["analyzeImageAndPredictEmotionPrompt (ai.definePrompt)"]
+    Polyfill["SlowBuffer Polyfill (src/ai/slow-buffer-polyfill.ts)"]
     GenkitCfg["Genkit Instance (src/ai/genkit.ts: googleai/gemini-3.5-flash-lite)"]
     Env["Environment (.env: GEMINI_API_KEY)"]
 
@@ -60,6 +63,7 @@ flowchart TB
     Action --> Flow
     Flow --> Prompt
     Prompt --> GenkitCfg
+    Polyfill --> GenkitCfg
     Env --> GenkitCfg
     Flow --> Guardrail
     Guardrail -- "age, emotion, confidence, recommendedActivities" --> HomeUI
@@ -67,11 +71,12 @@ flowchart TB
 
   subgraph External["External Services"]
     GeminiAPI["Google Gemini API (generativelanguage.googleapis.com)"]
-    Unsplash["Unsplash CDN (Hero & Puzzle Images)"]
+    Unsplash["Unsplash CDN (Hero Banner Image)"]
     AppHosting["Firebase App Hosting (apphosting.yaml)"]
   end
 
   GenkitCfg -- "Multimodal generateContent" --> GeminiAPI
+  HomeUI --> StaticData
   StaticData --> Unsplash
   Server -. "Deployed via" .-> AppHosting
 ```
@@ -146,7 +151,7 @@ Based on the prompt specification in `src/ai/flows/analyze-image-predict-emotion
   <tr>
     <td width="50%" valign="top">
       <strong>Missing Letter Game (<code>/missing-letter</code>)</strong><br />
-      <sub>Complete simple words by filling in missing letter blanks.</sub><br /><br />
+      <sub>Hint-guided word completion with Reveal Answer and Next controls.</sub><br /><br />
       <img src="docs/screenshots/missing-letter-game.png" alt="Missing Letter Game" width="100%" />
     </td>
     <td width="50%" valign="top">
@@ -180,10 +185,13 @@ ASD-Assistant/
 ├── docs/
 │   ├── blueprint.md                    # Initial product & visual guidelines
 │   └── screenshots/                    # UI screenshots for all 8 routes
+├── public/
+│   └── images/                         # Local square cartoon puzzle illustrations
 ├── src/
 │   ├── ai/
 │   │   ├── dev.ts                      # Genkit dev CLI entrypoint (loads .env via dotenv)
 │   │   ├── genkit.ts                   # Genkit + Google GenAI plugin (gemini-3.5-flash-lite)
+│   │   ├── slow-buffer-polyfill.ts     # Node.js 25/26+ SlowBuffer compatibility shim
 │   │   └── flows/
 │   │       └── analyze-image-predict-emotion.ts  # Server Action, Zod schemas & flow
 │   ├── app/
@@ -201,8 +209,8 @@ ASD-Assistant/
 │   │   ├── emotion-analyzer.tsx        # Photo upload, Server Action call & results UI
 │   │   ├── drawing-canvas.tsx          # HTML5 canvas drawing & flood-fill tool
 │   │   ├── breathing-exercise.tsx      # 4-4-6-2 breathing timer & animation
-│   │   ├── puzzle-game.tsx             # 3x3 solvable tile-swap puzzle
-│   │   ├── missing-letter-game.tsx     # Word-completion mini-game
+│   │   ├── puzzle-game.tsx             # 3x3 solvable tile-swap puzzle with local images
+│   │   ├── missing-letter-game.tsx     # Hint-guided word game with Reveal Answer
 │   │   ├── tic-tac-toe-game.tsx        # Tic-Tac-Toe board & AI opponent
 │   │   ├── memory-game.tsx             # 3D flip card memory game
 │   │   ├── matching-shapes-game.tsx    # Shape-to-name matching game
@@ -232,7 +240,7 @@ ASD-Assistant/
 
 ### Prerequisites
 
-- **Node.js 20+**
+- **Node.js 20+** (including Node 26 via `src/ai/slow-buffer-polyfill.ts`)
 - A **Gemini API key** from [Google AI Studio](https://aistudio.google.com/apikey)
 
 ### Local Setup
